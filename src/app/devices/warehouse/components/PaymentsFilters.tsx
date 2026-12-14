@@ -93,10 +93,10 @@ const PaymentsFilters: React.FC<PaymentsFiltersProps> = ({ showDniFilter = true 
       {/* Contenido de filtros */}
       <div className="p-2">
         {/* Filtro de compañía solo para super-admin */}
-        
+         
         
         {/* Grid de filtros principales */}
-        <div className="flex flex-col md:flex-row items-center gap-6">
+        <div className="flex flex-col md:flex-row  gap-2 justify-between ">
           {/*Filtro de Busqueda */}
           {showDniFilter && (
           <div className="space-y-2">

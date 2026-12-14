@@ -23,7 +23,7 @@ interface Props<TRow extends object> {
   page?: number;
   pages?: number;
   setPage?: (page: number) => void;
-}
+} 
 
 const TableComponent = <TRow extends object>({
   columns,
@@ -36,7 +36,7 @@ const TableComponent = <TRow extends object>({
       <TableRow key={item.id ?? JSON.stringify(item)}>
         {columns.map((resp: valueType<TRow>, i) => (
           <TableCell
-            className="my-4 text-neutral-700 dark:text-white"
+            className="my-4 text-neutral-500 dark:text-white"
             key={resp?.name ?? i}
           >
             {typeof resp.value === "string"
@@ -50,15 +50,15 @@ const TableComponent = <TRow extends object>({
   return (
     <>
       <Table>
-        <TableHeader className=" bg-green-600">
+        <TableHeader className=" bg-green-600 hover:bg-green-700 text-white">
           <TableRow>
             {columns.map((column: valueType<TRow>, i) => (
               <TableHead
-                className="text-md font-medium uppercase"
+                className="font-semibold uppercase"
                 key={!column ? i : column.name}
                 align={column.name === "Acción" ? "center" : "left"}
               >
-                <span className="text-neutral-200">{column.name}</span>
+                <span className="text-white">{column.name}</span>
               </TableHead>
             ))}
           </TableRow>

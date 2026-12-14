@@ -11,12 +11,12 @@ interface Props {
 
 const StepProgressBar: React.FC<Props> = ({ current, labels }) => {
   return (
-    <div className="flex items-start gap-8 select-none mb-8">
+    <div className="flex flex-col md:flex-row items-start md:gap-6 select-none">
       {labels.map((label, idx) => {
         const step = idx + 1;
         const active = step === current;
         const completed = step < current;
-        const isLast = idx === labels.length - 1;
+        const isLast = idx === labels.length ;
 
         return (
           <div key={label} className="flex flex-col items-center">

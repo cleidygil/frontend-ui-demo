@@ -44,7 +44,7 @@ const ListDevicesPage = () => {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 bg-white p-6 rounded-lg shadow-sm">
      <div className="flex items-center gap-2 mb-2">
         <input
           type="text"
@@ -69,12 +69,16 @@ const ListDevicesPage = () => {
         {/* <CreateDevice reload={fetching} /> */}
       </div>
       <Paper sx={{ width: "100%" }}>
-        <TableComponent data={models} columns={columns} isLoading={loading} />
-        <PaginationComponent
+        <TableComponent data=
+        {models} columns={columns} isLoading={loading} 
+        Paginator={
+          <PaginationComponent
           count={count}
           page={page}
           handleNextPage={handleChangePage}
         />
+        }/>
+        
       </Paper>
     </div>
   );

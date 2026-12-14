@@ -103,12 +103,15 @@ const WarehousePage = () => {
         <Spinner />
       ) : (
         <Paper sx={{ width: "100%"}}>
-          <TableComponent columns={columns} data={warehouses} isLoading={loading} />
-          <PaginationComponent
+          <TableComponent columns={columns} data={warehouses} isLoading={loading} 
+          Paginator={
+             <PaginationComponent
             count={count}
             page={page}
             handleNextPage={handleChangePage}
           />
+          }/>
+         
         </Paper>
       )}
     </div>
