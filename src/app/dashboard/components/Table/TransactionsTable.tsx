@@ -177,7 +177,7 @@ const TransactionsTable = () => {
             <p className="text-sm text-gray-600 mb-3">Se muestran las transacciones regulares y pagos SNP realizados en el rango de fechas seleccionado</p>
             <Table>
                 <TableHeader>
-                    <TableRow className="bg-green-500 hover:bg-green-600">
+                    <TableRow className="bg-green-500 hover:bg-green-600 text-white font-medium uppercase">
                         <TableHead className="text-white font-semibold">Compañía</TableHead>
                         <TableHead className="text-white font-semibold">Servicio</TableHead>
                         <TableHead className="text-white font-semibold text-right">Transacciones</TableHead>

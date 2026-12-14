@@ -1,11 +1,14 @@
 import * as React from "react";
-import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ModalComponent } from "@/components/Modal";
 import FormBranch, { FormBranchHandle } from "./FormBranch";
 import { toast } from "sonner";
-import { useBranchesStore, BranchFormData } from "@/app/store/branches/branchesStore";
+import {
+  useBranchesStore,
+  BranchFormData,
+} from "@/app/store/branches/branchesStore";
 import { useAuth } from "@/app/context/auth-context";
+import { Button as NextUIButton } from "@nextui-org/react";
 
 type Props = {
   reload: () => void;
@@ -36,9 +39,12 @@ export default function CreateBranch({ reload, companyId, onSuccess }: Props) {
         setIsModalOpen(false);
       }
     } catch (error: unknown) {
-      console.error('Error del backend:', error);
+      console.error("Error del backend:", error);
       toast.error("Ocurrió un error!", {
-        description: error instanceof Error ? error.message : "Comunicarse con el administrador",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Comunicarse con el administrador",
       });
     }
   };
@@ -51,10 +57,13 @@ export default function CreateBranch({ reload, companyId, onSuccess }: Props) {
 
   return (
     <div>
-      <Button onClick={() => setIsModalOpen(true)} className="btn-primary">
-        <Plus /> Crear sucursal
-      </Button>
-
+      <NextUIButton
+        color="primary"
+        className="bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg"
+        onPress={() => setIsModalOpen(true)}
+      >
+        Crear sucursal
+      </NextUIButton>
       <ModalComponent
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -65,14 +74,18 @@ export default function CreateBranch({ reload, companyId, onSuccess }: Props) {
             <Button variant="outline" onClick={() => setIsModalOpen(false)}>
               Cancelar
             </Button>
-            <Button className="btn-primary" onClick={handleSubmitClick} type="button">
+            <Button
+              className="btn-primary"
+              onClick={handleSubmitClick}
+              type="button"
+            >
               Guardar
             </Button>
           </>
         }
       >
-        <FormBranch 
-          onSubmit={handleFormSubmit} 
+        <FormBranch
+          onSubmit={handleFormSubmit}
           ref={formRef}
           companyId={companyId || user?.company_id}
         />

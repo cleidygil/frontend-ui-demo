@@ -104,9 +104,9 @@ const PaymentsFilters: React.FC<PaymentsFiltersProps> = ({ showDniFilter = true 
       </div>
 
       {/* Contenido de filtros */}
-      <div className="p-6">
+      <div className="p-2">
         {/* SOLAMENTE EL GRID - sin filtros fuera de él */}
-        <div className="flex flex-col md:flex-row lg:flex-row gap-8 items-center ">
+        <div className="flex flex-col md:flex-row lg:flex-row gap-8  justify-between ">
           
           {/* Filtro de compañía DENTRO del grid */}
           {showDniFilter && (

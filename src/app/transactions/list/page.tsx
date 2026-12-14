@@ -91,7 +91,7 @@ const ListTransactionsPage = () => {
   const handleReload = () => {
     handlePageChange(1); // Vuelve a la primera página
   };
-
+ 
 
   // Calcular estadísticas cuando cambian las transacciones o el rate
   React.useEffect(() => {

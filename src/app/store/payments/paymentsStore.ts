@@ -86,6 +86,8 @@ export const usePaymentsStore = create<PaymentsState & PaymentsActions>((set, ge
     set({ isLoading: true, error: null });
     
     try {
+      const requestedPage = params?.page ?? get().currentPage;
+      const requestedPerPage = params?.per_page ?? get().perPage;
       const queryParams = new URLSearchParams();
       
       if (params?.dni) queryParams.append('dni', params.dni);
@@ -125,8 +127,8 @@ export const usePaymentsStore = create<PaymentsState & PaymentsActions>((set, ge
       if (params?.payment_method) queryParams.append('payment_method', params.payment_method);
       if (params?.status !== undefined) queryParams.append('status', params.status.toString());
       if (params?.reference) queryParams.append('reference', params.reference);
-      if (params?.page) queryParams.append('page', params.page.toString());
-      if (params?.per_page) queryParams.append('per_page', params.per_page.toString());
+      queryParams.set('page', requestedPage.toString());
+      queryParams.set('per_page', requestedPerPage.toString());
       
       const url = `/api/orchestrator/snp/payments${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
       
@@ -134,10 +136,10 @@ export const usePaymentsStore = create<PaymentsState & PaymentsActions>((set, ge
       
       set({ 
         payments: response.data || [],
-        currentPage: response.current_page || 1,
+        currentPage: response.current_page || requestedPage,
         totalPages: response.last_page || 1,
         total: response.total || 0,
-        perPage: response.per_page || 10,
+        perPage: response.per_page || requestedPerPage,
         isLoading: false,
         selectedCompanyRif: params?.dni || get().selectedCompanyRif,
         filters: {

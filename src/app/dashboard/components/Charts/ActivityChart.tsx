@@ -333,21 +333,21 @@ const ActivityChart = ({ isSuperAdmin = false, userCompanyId, userCompanyRif }: 
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-start gap-2">
-        <div className="flex-1">
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 flex-1">
           <CardTitle>Actividad de Transacciones</CardTitle>
           <CardDescription>Estadísticas de transacciones diarias por compañía</CardDescription>
 
         </div>
         
         {/* Controles */}
-        <div className="flex gap-2 items-center">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           {/* Select de compañías (solo para super-admin) */}
           {isSuperAdmin && (
             <select
               value={selectedCompanyId || 'all'}
               onChange={(e) => handleCompanyChange(e.target.value)}
-              className="text-xs px-3 py-1 rounded-full border border-gray-300 bg-white "
+              className="w-full rounded-full border border-gray-300 bg-white px-3 py-1 text-xs sm:w-auto"
             >
               <option value="all">Selecciona la compañia</option>
               {companies.map(company => (
@@ -361,7 +361,7 @@ const ActivityChart = ({ isSuperAdmin = false, userCompanyId, userCompanyRif }: 
       </CardHeader>
       
       <CardContent>
-        <ChartContainer config={chartConfig} className="aspect-auto h-[250px] w-full">
+        <ChartContainer config={chartConfig} className="aspect-auto h-[300px] w-full sm:h-[250px]">
           {isLoading ? (
             <Spinner />
           ) : !chartData ? (
@@ -412,7 +412,11 @@ const ActivityChart = ({ isSuperAdmin = false, userCompanyId, userCompanyRif }: 
                   />
                 }
               />
-              <Legend content={<ChartLegendContent />} />
+              <Legend
+                content={
+                  <ChartLegendContent className="grid w-full grid-cols-2 justify-items-start gap-x-3 px-2 text-xs sm:flex sm:w-auto sm:justify-center sm:gap-4" />
+                }
+              />
               {/* Renderizar una <Area> por compañía */}
               {Object.entries(chartConfig).map(([rawKey, cfg]) => {
                 const safeKey = rawKey.replace(/[^a-zA-Z0-9_-]/g, "_");

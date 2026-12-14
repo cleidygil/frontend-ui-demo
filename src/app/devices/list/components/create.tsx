@@ -4,9 +4,9 @@ import { FormUserHandle } from "@/app/settings/users/components/Form";
 import { useDevicesStore } from "@/app/store/devices/devicesStore";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import { ModalComponent } from "@/components/Modal";
 import FormDevices from "@/app/devices/warehouse/FormDevices";
+import { Button as NextUIButton } from "@nextui-org/react";
 
 type Props = {
   data?: Devices;
@@ -45,10 +45,13 @@ const CreateDevice = ({ data, reload }: Props) => {
   };
   return (
     <div>
-       <Button onClick={() => setIsModalOpen(true)} className="btn-primary">
-        <Plus /> Agregar dispositivo
-      </Button>
-
+      <NextUIButton
+        color="primary"
+        className="bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg"
+        onPress={() => setIsModalOpen(true)}
+      >
+        Agregar dispositivo
+      </NextUIButton>
       <ModalComponent
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -56,10 +59,18 @@ const CreateDevice = ({ data, reload }: Props) => {
         size="lg"
         footer={
           <>
-            <Button className="btn-secondary" variant="outline" onClick={() => setIsModalOpen(false)}>
+            <Button
+              className="btn-secondary"
+              variant="outline"
+              onClick={() => setIsModalOpen(false)}
+            >
               Cancelar
             </Button>
-            <Button className="btn-primary" onClick={handleSubmitClick} type="button">
+            <Button
+              className="btn-primary"
+              onClick={handleSubmitClick}
+              type="button"
+            >
               Guardar
             </Button>
           </>
