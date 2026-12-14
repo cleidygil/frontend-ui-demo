@@ -2,8 +2,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { serviceSchema } from "./seviceSchema";
-import { ControlledInput } from "@/app/components/forms/ControlledInput";
-import { ControlledTextarea } from "@/app/components/forms/ControlledTextarea";
+import { ControlledInput } from "@/components/forms/ControlledInput";
+import { ControlledTextarea } from "@/components/forms/ControlledTextarea";
 
 type FormServiceData = {
   name: string;

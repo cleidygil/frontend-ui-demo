@@ -3,7 +3,7 @@ import { Services } from "../../interface/Service";
 import { FormUserHandle } from "../../users/components/Form";
 import { useServiceStore } from "@/app/store/settings/services/servicesStore";
 import { toast } from "sonner";
-import { ModalComponent } from "@/app/components/Modal";
+import { ModalComponent } from "@/components/Modal";
 import { PencilIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FormService from "./formService";

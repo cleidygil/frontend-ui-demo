@@ -1,4 +1,4 @@
-import { ModalComponent } from '@/app/components/Modal';
+import { ModalComponent } from '@/components/Modal';
 import { useServiceStore } from '@/app/store/settings/services/servicesStore';
 import {  Plus } from 'lucide-react';
 import React from 'react';

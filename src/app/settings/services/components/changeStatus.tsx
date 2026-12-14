@@ -1,7 +1,7 @@
 import { useServiceStore } from "@/app/store/settings/services/servicesStore";
 import * as React from "react";
 import { toast } from "sonner";
-import { AlertComponent } from "@/app/components/Alert";
+import { AlertComponent } from "@/components/Alert";
 import { Button } from "@/components/ui/button";
 import { Ban, Check } from "lucide-react";
 import { Services } from "../../interface/Service";
