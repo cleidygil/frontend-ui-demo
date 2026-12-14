@@ -2,7 +2,7 @@
 
 Interfaz web desarrollada con **Next.js**, **React** y **TypeScript**, enfocada en componentes reutilizables, tipado estricto y una experiencia de usuario fluida y responsiva.
 
-🔗 **Demo en vivo:** [Pega aquí tu enlace de Vercel]
+🔗 **Demo en vivo:** https://frontend-ui-demo-puce.vercel.app/
 
 ---
 
