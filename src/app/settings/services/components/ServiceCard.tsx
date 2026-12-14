@@ -35,10 +35,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
     <>
       <Card className="w-full max-w-sm p-4 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-200">
         <CardHeader className="flex justify-between items-start p-0 pb-2">
-       <div className="w-12 h-12 rounded-full border-2 border-green-200 bg-green-100 p-2 flex items-center justify-center">
+       <div className="w-12 h-12 rounded-full border-2 border-slate-200  p-2 flex items-center justify-center">
           <Image 
-            src="/img/isotipo_movil_play.png"
-            alt="MovilPlay Logo"
+            src="/favicon.ico"
+            alt="Logo"
             width={32}
             height={32}
             className="rounded-full"

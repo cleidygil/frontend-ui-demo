@@ -133,7 +133,7 @@ export const AppMenu: Menu[] = [
     id: 5,
     name: "Configuración",
     icon: "Configuración",
-    required_permission: ["list settings"], // Asumiendo que este es el permiso principal
+    // required_permission: ["list settings"], // Asumiendo que este es el permiso principal
     required_roles: ["super-admin"],
     children: [
       {
